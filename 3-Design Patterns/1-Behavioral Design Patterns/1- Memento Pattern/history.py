@@ -12,7 +12,7 @@ class History:
         if len(self.__history)>0:
             self.__history.pop()
             if len(self.__history) == 0:
-                return TextMemento
+                return TextMemento("")
             return self.__history[-1]
 
         else:
