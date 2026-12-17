@@ -17,6 +17,8 @@ class Iterator:
     def next(self):
         pass
 
+# We can also create an iterator for set, linked list, trees, wihtout knowing how the data is stored inside
+
 class PlaylistIterator(Iterator):
     def __init__(self, song_list:List[Song]):
         self.__song_list = song_list
@@ -44,13 +46,13 @@ class Playlist:
     def create_iterator(self) ->PlaylistIterator:
         return PlaylistIterator(self.__playlist)
 
-playlsit = Playlist()
-playlsit.add_song(Song("Song1"))
-playlsit.add_song(Song("Song2"))
-playlsit.add_song(Song("Song3"))
-playlsit.add_song(Song("Song4"))
+playlist = Playlist()
+playlist.add_song(Song("Song1"))
+playlist.add_song(Song("Song2"))
+playlist.add_song(Song("Song3"))
+playlist.add_song(Song("Song4"))
 
-iterator = playlsit.create_iterator()
+iterator = playlist.create_iterator()
 while iterator.has_next():
     print(iterator.next().get_title())
     
