@@ -5,76 +5,102 @@ class Food(ABC):
     def prepare(self):
         pass
 
+class Starter(ABC):
+    @abstractmethod
+    def prepare(self):
+        pass
+
+class Main_Course(ABC):
+    @abstractmethod
+    def prepare(self):
+        pass
+
+class Dessert(ABC):
+    @abstractmethod
+    def prepare(self):
+        pass
+
 # ======= North Indian ===================
-class PaneerTikka(Food):
+class PaneerTikka(Starter):
     def prepare(self):
         print("Preparing Panner Tikka (North Indian Starter)")
 
-class ButterChicken(Food):
+class ButterChicken(Main_Course):
     def prepare(self):
         print("Preparing Butter Chiken (North Indian Main Course)")
 
-class GulabJamun(Food):
+class GulabJamun(Dessert):
     def prepare(self):
         print("Preparing Gulab Jamun (North Indian Dessert)")
 
 # ======= South Indian =========================
-class MeduVada(Food):
+class MeduVada(Starter):
     def prepare(self):
         print("Preparing Medu Vada (South Indian Starter)")
 
-class Dosa(Food):
+class Dosa(Main_Course):
     def prepare(self):
         print("Preparing Dosa (South Indian Main Course)")
 
-class Payasam(Food):
+class Payasam(Dessert):
     def prepare(self):
         print("Preparing Payasam (South Indian Dessert)")
 
 # ====== Chinese ===============================
-class SpringRolls(Food):
+class SpringRolls(Starter):
     def prepare(self):
         print("Preparing Spring Rolls (Chinese Starter)")
 
-class FriedRice(Food):
+class FriedRice(Main_Course):
     def prepare(self):
         print("Preparing Fried Rice (Chinese Main Course)")
 
-class FortuneCookie(Food):
+class FortuneCookie(Dessert):
     def prepare(self):
         print("Preparing Fortune Cookie (Chinese Dessert)")
 
 
+class CuisineFactory(ABC):
+    @abstractmethod
+    def create_starter(self):
+        pass
+    @abstractmethod
+    def create_main_course(self):
+        pass
+    @abstractmethod
+    def create_dessert(self):
+        pass
+
+class NorthIndianCuisine(CuisineFactory):   
+    
+    def create_starter(self):
+        return PaneerTikka()
+    
+    def create_main_course(self):
+        return ButterChicken()
+    
+    def create_dessert(self):
+        return GulabJamun()
+
 class RestaurantService:
-    def create_meal(self, cuisine_type : str):
-        if cuisine_type == "north_indian":
-            starter = PaneerTikka()
-            main_course = ButterChicken()
-            dessert = GulabJamun()
+    def __init__(self, factory : CuisineFactory):
+        self.__factory = factory
 
-        elif cuisine_type == "south_indian":
-            starter = MeduVada()
-            main_course = Dosa()
-            dessert = Payasam()
+    def create_meal(self):
+        starter = self.__factory.create_starter()
+        main_course = self.__factory.create_main_course()
+        dessert = self.__factory.create_dessert()
 
-        elif cuisine_type == "chinese":
-            starter = SpringRolls()
-            main_course = FriedRice()
-            dessert  = FortuneCookie()
 
-        else:
-            print("Cuisine not available")
-            return None
-
-        # Prepare the meal
         starter.prepare()
         main_course.prepare()
         dessert.prepare()
 
+    def change_cuisine(self, new_factory):
+        self.__factory = new_factory
 
-restaurant = RestaurantService()
-restaurant.create_meal("north_indian")
-restaurant.create_meal("south_indian")
-restaurant.create_meal("chinese")
+north_indian = NorthIndianCuisine()
+restaurant = RestaurantService(north_indian)
+restaurant.create_meal()
 
-# They are tightly coupled, if we want to add one more cuisine_type we have to modify the restaurant service code too
+# Now if we want to add more cuisine we can just copy paste and change the meal name, no need to change restaurant service
