@@ -6,10 +6,19 @@ class Laptop:
         self.color = color
         self.screen_size = screen_size
 
-    def desplay_specs(self):
+    def display_specs(self):
         print(f"Processor = {self.processor}")
         print(f"Ram = {self.ram}GB")
         if self.graphic_card:
             print(f"Graphic Card = {self.graphic_card}")
-        
-        
+        if self.color:
+            print(f"Color = {self.color}")
+        if self.screen_size:
+            print(f"Screen Sixe = {self.screen_size}")
+
+laptop1 = Laptop("i5-3232", "6")
+laptop1.display_specs()
+
+laptop2 = Laptop("i7-3232", "6", None, "Black", None)
+laptop2.display_specs()
+
