@@ -17,7 +17,7 @@ class HighResImage:
 
 class PhotoGallery:
     def __init__(self):
-        self.__images = []
+        self.__images: list[HighResImage] = []
 
     def add_image(self, file_name):
         high_res_image = HighResImage(file_name)
@@ -34,5 +34,3 @@ photo_gallery.add_image("image3.png")
 photo_gallery.add_image("image4.png")
 
 # If we run the above code, we can clearly see that without displaying the images, they are still loading
-
-# photo_gallery.display_gallery()
